@@ -45,7 +45,7 @@ When Compose fully controls its own state and SwiftUI only positions it:
 ```swift
 struct ComposeFeatureView: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController {
-        FeatureKt.FeatureViewController()  // Compose ViewModel inside owns all state
+        FeatureKt.FeatureViewController()  // Compose ViewModel inside owns all state (Compose Multiplatform v1.11.0)
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
@@ -73,7 +73,7 @@ class FilterableViewControllerHolder(private val initialFilters: List<String>) {
     private val filters = mutableStateOf(initialFilters)
 
     val controller: UIViewController = ComposeUIViewController {
-        FilterableContent(filters = filters.value)
+        FilterableContent(filters = filters.value)  // Compose Multiplatform v1.11.0
     }
 
     fun updateFilters(newFilters: List<String>) {
