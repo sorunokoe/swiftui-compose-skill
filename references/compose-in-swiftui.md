@@ -19,13 +19,13 @@ rather than recreating it.**
 
 ## Step 1: Kotlin Side — `ComposeUIViewController`
 
-Expose a Kotlin function in your shared `iosMain` source set that returns a `UIViewController`:
+Expose a Kotlin function in your shared `iosMain` source set that returns a `UIViewController` (using Compose Multiplatform `v1.11.0`):
 
 ```kotlin
 // shared/src/iosMain/kotlin/MainViewController.kt
 import androidx.compose.ui.window.ComposeUIViewController
 
-fun MainViewController(): UIViewController =
+fun MainViewController(): UIViewController = // Compose Multiplatform `v1.11.0`
     ComposeUIViewController {
         // Your root Compose composable:
         App()
@@ -79,7 +79,7 @@ Pass values at construction time (called once):
 
 ```kotlin
 // Kotlin:
-fun ProfileViewController(userId: String): UIViewController =
+fun ProfileViewController(userId: String): UIViewController = // Compose Multiplatform `v1.11.0`
     ComposeUIViewController {
         ProfileScreen(userId = userId)
     }
